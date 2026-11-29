@@ -57,6 +57,9 @@ class SelectorConfig {
   /// Use safe area for selectorType=BOTTOM_SHEET
   final bool useBottomSheetSafeArea;
 
+  /// Draws the selector's current country instead of the built-in flag and dial code.
+  final Widget Function(BuildContext context, Country? country)? itemBuilder;
+
   const SelectorConfig({
     this.selectorType = PhoneInputSelectorType.DROPDOWN,
     this.showCustomSelectorDialog,
@@ -69,5 +72,6 @@ class SelectorConfig {
     this.leadingPadding,
     this.trailingSpace = true,
     this.useBottomSheetSafeArea = false,
+    this.itemBuilder,
   });
 }

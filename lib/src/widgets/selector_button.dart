@@ -45,31 +45,13 @@ class SelectorButton extends StatelessWidget {
             ? DropdownButtonHideUnderline(
                 child: DropdownButton<Country>(
                   key: Key(TestHelper.DropdownButtonKeyValue),
-                  hint: Item(
-                    country: country,
-                    showFlag: selectorConfig.showFlags,
-                    flagShape: selectorConfig.flagShape,
-                    flagSize: selectorConfig.flagSize,
-                    useEmoji: selectorConfig.useEmoji,
-                    leadingPadding: selectorConfig.leadingPadding,
-                    trailingSpace: selectorConfig.trailingSpace,
-                    textStyle: selectorTextStyle,
-                  ),
+                  hint: _selectedItem(context),
                   value: country,
                   items: mapCountryToDropdownItem(countries),
                   onChanged: isEnabled ? onCountryChanged : null,
                 ),
               )
-            : Item(
-                country: country,
-                showFlag: selectorConfig.showFlags,
-                flagShape: selectorConfig.flagShape,
-                flagSize: selectorConfig.flagSize,
-                useEmoji: selectorConfig.useEmoji,
-                leadingPadding: selectorConfig.leadingPadding,
-                trailingSpace: selectorConfig.trailingSpace,
-                textStyle: selectorTextStyle,
-              )
+            : _selectedItem(context)
         : MaterialButton(
             key: Key(TestHelper.DropdownButtonKeyValue),
             padding: EdgeInsets.zero,
@@ -99,16 +81,7 @@ class SelectorButton extends StatelessWidget {
                 : null,
             child: Padding(
               padding: const EdgeInsets.only(right: 0.0),
-              child: Item(
-                country: country,
-                showFlag: selectorConfig.showFlags,
-                flagShape: selectorConfig.flagShape,
-                flagSize: selectorConfig.flagSize,
-                useEmoji: selectorConfig.useEmoji,
-                leadingPadding: selectorConfig.leadingPadding,
-                trailingSpace: selectorConfig.trailingSpace,
-                textStyle: selectorTextStyle,
-              ),
+              child: _selectedItem(context),
             ),
           );
 
@@ -124,6 +97,20 @@ class SelectorButton extends StatelessWidget {
   }
 
   /// Converts the list [countries] to `DropdownMenuItem`
+  Widget _selectedItem(BuildContext context) {
+    return selectorConfig.itemBuilder?.call(context, country) ??
+        Item(
+          country: country,
+          showFlag: selectorConfig.showFlags,
+          flagShape: selectorConfig.flagShape,
+          flagSize: selectorConfig.flagSize,
+          useEmoji: selectorConfig.useEmoji,
+          leadingPadding: selectorConfig.leadingPadding,
+          trailingSpace: selectorConfig.trailingSpace,
+          textStyle: selectorTextStyle,
+        );
+  }
+
   List<DropdownMenuItem<Country>> mapCountryToDropdownItem(List<Country> countries) {
     return countries.map((country) {
       return DropdownMenuItem<Country>(
