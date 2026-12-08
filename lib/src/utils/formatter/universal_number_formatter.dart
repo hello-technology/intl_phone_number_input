@@ -55,12 +55,8 @@ class UniversalNumberFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
       TextEditingValue oldValue, TextEditingValue newValue) {
-    String convertedText = formatNumber(newValue.text);
-
-    return newValue.copyWith(
-      text: convertedText,
-      selection: TextSelection.collapsed(offset: convertedText.length),
-    );
+    // One digit maps to one digit, so the user's cursor stays valid.
+    return newValue.copyWith(text: formatNumber(newValue.text));
   }
 
   static String formatNumber(String value) {
